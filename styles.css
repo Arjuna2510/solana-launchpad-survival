@@ -24,6 +24,8 @@ main { padding: 26px 0 10px; }
 .kpi .d { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); }
 .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.chart-row > * { min-width: 0; }
+canvas { max-width: 100%; }
 .chart-box { position: relative; min-height: 260px; }
 .chart-box.wide { min-height: 300px; }
 .legend { font-size: 13px; color: var(--muted); }
