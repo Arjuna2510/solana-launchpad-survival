@@ -1,0 +1,61 @@
+:root {
+  --bg: #0b0e14; --card: #12161f; --card2: #171c28; --line: #232a3a;
+  --text: #e8ecf3; --muted: #9aa4b5; --green: #34d399; --red: #f87171;
+  --amber: #fbbf24; --blue: #60a5fa; --violet: #a78bfa; --accent: #22d3ee;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+a { color: var(--accent); }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+.hero { padding: 44px 0 26px; background: linear-gradient(180deg, #0e1626, var(--bg)); border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--accent); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+h1 { font-size: 44px; line-height: 1.05; margin: 0 0 12px; }
+.sub { font-size: 18px; color: var(--muted); max-width: 760px; }
+.sub strong { color: var(--text); }
+.meta { font-size: 13px; color: var(--muted); }
+main { padding: 26px 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+.card h2 { margin: 0 0 6px; font-size: 22px; }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.kpi .v { font-size: 34px; font-weight: 800; line-height: 1.1; }
+.kpi .l { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.kpi .d { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.green { color: var(--green); } .red { color: var(--red); } .amber { color: var(--amber); }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.chart-box { position: relative; min-height: 260px; }
+.chart-box.wide { min-height: 300px; }
+.legend { font-size: 13px; color: var(--muted); }
+.tag { font-size: 11px; background: var(--card2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 20px; color: var(--muted); vertical-align: middle; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+td.num, th.num { text-align: right; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.badge.alive { background: rgba(52,211,153,.15); color: var(--green); }
+.badge.dormant { background: rgba(251,191,36,.15); color: var(--amber); }
+.badge.dead { background: rgba(248,113,113,.15); color: var(--red); }
+.lookup-row { display: flex; gap: 10px; margin-bottom: 14px; }
+input[type=text] { flex: 1; background: var(--card2); border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 11px 14px; font-size: 15px; min-width: 0; }
+button { background: var(--accent); color: #04202a; border: 0; border-radius: 10px; padding: 11px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+button:hover { filter: brightness(1.1); }
+.result { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+.result .r-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.result .r-name { font-weight: 700; }
+.result .r-sub { color: var(--muted); font-size: 13px; }
+.result .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; font-size: 13px; }
+.result .r-grid b { display: block; font-size: 15px; }
+.result .r-grid span { color: var(--muted); font-size: 12px; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; }
+.method p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.method p strong { color: var(--text); }
+.method ul { margin: 0 0 10px 18px; font-size: 14px; color: var(--muted); }
+footer { padding: 10px 18px 40px; color: var(--muted); font-size: 13px; }
+footer .fine { font-size: 12px; }
+@media (max-width: 720px) {
+  h1 { font-size: 32px; }
+  .chart-row { grid-template-columns: 1fr; }
+  .chart-box { min-height: 240px; }
+}

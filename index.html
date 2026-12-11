@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Launchpad Survival — Which Solana tokens are still alive after launch?</title>
+<meta name="description" content="A survival study of newly launched Solana tokens: how many are still trading after 1 day and after 2 days, broken down by launchpad. Real CoinGecko Onchain data.">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">CoinGecko Long Tail Hackathon · Analytics, Data &amp; Media · Solana</p>
+    <h1>Launchpad Survival</h1>
+    <p class="sub">Of every Solana token launched, how many are still <strong>trading</strong> a day later — and two days later? We sampled <strong>1,120 real pools</strong> from CoinGecko and checked.</p>
+    <p class="meta" id="snapshot-meta">Loading data…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPI cards -->
+  <section class="kpis" id="kpis"></section>
+
+  <!-- The cliff -->
+  <section class="card">
+    <h2>The cliff: Day 0 → Day 2</h2>
+    <p class="note">Share of sampled pools still <strong>alive</strong> — reserve ≥ $1,000 <em>and</em> at least one trade in the last 24h. Liquidity alone is not survival: most Day-2 pools still hold reserve, but nobody trades them.</p>
+    <div class="chart-row">
+      <div class="chart-box"><canvas id="cliffChart"></canvas></div>
+      <div class="chart-box"><canvas id="liquidChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Survival curve -->
+  <section class="card">
+    <h2>First-day survival curve</h2>
+    <p class="note">Alive-rate by age bucket inside the first 24 hours. Death does not happen gradually in day one — the cliff comes <em>after</em> day one.</p>
+    <div class="chart-box wide"><canvas id="curveChart"></canvas></div>
+  </section>
+
+  <!-- By launchpad -->
+  <section class="card">
+    <h2>Survival by launchpad</h2>
+    <p class="note">Alive-rate per DEX (launchpads with ≥10 sampled pools). pump.fun dominates launches — and its Day-2 survival collapses to 6%.</p>
+    <div class="chart-box wide"><canvas id="dexChart"></canvas></div>
+    <div id="dexTable"></div>
+  </section>
+
+  <!-- Journeys -->
+  <section class="card">
+    <h2>Survivor price journeys</h2>
+    <p class="note">Price indexed to 100 at first candle. The few tokens that survive Day 2 still swing violently — survival is not stability.</p>
+    <div class="chart-box wide"><canvas id="journeyChart2"></canvas></div>
+    <div class="chart-box wide"><canvas id="journeyChart0"></canvas></div>
+    <p class="legend" id="journeyLegend"></p>
+  </section>
+
+  <!-- Reserve histogram -->
+  <section class="card">
+    <h2>Where the money sits</h2>
+    <p class="note">Distribution of current pool reserves (log buckets). The Day-2 hump at $1k–$10k is mostly zombies: reserve present, zero trades.</p>
+    <div class="chart-box wide"><canvas id="histChart"></canvas></div>
+  </section>
+
+  <!-- Tables -->
+  <section class="card">
+    <h2>Top survivors — Day 2 (by 24h volume)</h2>
+    <p class="note">The rare tokens still actively trading ~2 days after launch.</p>
+    <div class="table-scroll"><table id="survivorsTable"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Zombies — Day 2 (reserve ≥ $1k, zero trades in 24h)</h2>
+    <p class="note">Liquidity is still in the pool, but the market has left. Ranked by stranded reserve.</p>
+    <div class="table-scroll"><table id="zombieTable"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Fresh launches — just created</h2>
+    <p class="note">Newest pools in the sample, live from the snapshot.</p>
+    <div class="table-scroll"><table id="freshTable"></table></div>
+  </section>
+
+  <!-- Token lookup -->
+  <section class="card">
+    <h2>Token lookup</h2>
+    <p class="note">Search the 1,120-pool study sample by name, symbol, or mint address.</p>
+    <div class="lookup-row">
+      <input id="tokenSearch" type="text" placeholder="e.g. MOONCAT, or a mint address…" autocomplete="off">
+      <button id="tokenSearchBtn">Search</button>
+    </div>
+    <div id="tokenResults"></div>
+  </section>
+
+  <!-- Wallet lookup -->
+  <section class="card">
+    <h2>Wallet survival check <span class="tag">read-only</span></h2>
+    <p class="note">Paste a Solana wallet address. We read its SPL token holdings (public Solana RPC — no signing, no connection) and check each holding against the study sample. Live prices come from the public GeckoTerminal API.</p>
+    <div class="lookup-row">
+      <input id="walletInput" type="text" value="FN7gmUoocY5CLwWvxg2iowmxfM9E5sWhvaoWkieWkrDt" autocomplete="off">
+      <button id="walletBtn">Check wallet</button>
+    </div>
+    <div id="walletResults"></div>
+  </section>
+
+  <!-- Methodology -->
+  <section class="card">
+    <h2>Methodology — read this before quoting a number</h2>
+    <div class="method" id="methodology"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko Pro API</a> (Onchain endpoints, Solana) · Snapshot generated at build time — see <code>scripts/fetch.mjs</code> to refresh. Built for the <a href="https://superteam.fun/earn/listing/long-tail-analytics-data-and-media-with-coingecko-data/" target="_blank" rel="noopener">CoinGecko Long Tail Hackathon</a> (Analytics, Data &amp; Media) by <a href="https://superteam.fun/earn/t/known-ivory-85" target="_blank" rel="noopener">Cindy Oktaviana Restu (@known-ivory-85)</a>.</p>
+  <p class="fine">Not financial advice. Sampled pools only — not every Solana launch. Past survival says nothing about any specific token's future.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
