@@ -95,13 +95,10 @@ function renderDex() {
 function renderJourneys() {
   const colors = ['#22d3ee', '#34d399', '#fbbf24', '#a78bfa', '#f87171', '#60a5fa', '#fb923c', '#2dd4bf'];
   const fmtT = (t) => { const d = new Date(t); return `${d.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2, '0')}:00`; };
-  const draw = (canvasId, list, title) => {
+  const draw = (canvasId, list, title, unit) => {
     if (!list.length) return;
     const maxLen = Math.max(...list.map((j) => j.series.length));
-    const labels = Array.from({ length: maxLen }, (_, i) => {
-      const times = list.map((j) => j.series[i]?.t).filter(Boolean);
-      return times.length ? fmtT(Math.min(...times)) : '';
-    });
+    const labels = Array.from({ length: maxLen }, (_, i) => `T+${i}${unit}`);
     const sets = list.map((j, i) => ({
       label: `${j.symbol} (${j.dex})`,
       data: j.series.map((p) => p.v),
@@ -117,8 +114,8 @@ function renderJourneys() {
       },
     });
   };
-  draw('journeyChart2', SNAP.journeys.filter((j) => j.cohort === 'day2'), 'Day-2 survivors — daily candles, indexed to 100');
-  draw('journeyChart0', SNAP.journeys.filter((j) => j.cohort === 'day0'), 'Day-0 survivors — hourly candles, indexed to 100');
+  draw('journeyChart2', SNAP.journeys.filter((j) => j.cohort === 'day2'), 'Day-2 survivors — daily candles, indexed to 100', 'd');
+  draw('journeyChart0', SNAP.journeys.filter((j) => j.cohort === 'day0'), 'Day-0 survivors — hourly candles, indexed to 100', 'h');
   document.getElementById('journeyLegend').textContent =
     'Each line is one of the few tokens still trading. Values are indexed, not USD — the point is the shape, not the level. Survival is not stability.';
 }
